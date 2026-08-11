@@ -196,6 +196,161 @@ class MaintenanceTrackerManager extends HTMLElement {
     ];
   }
 
+  static get TRANSLATIONS() {
+    return {
+      en: {
+        addTracker: "Add tracker",
+        age: "Age",
+        allIcons: "All Icons",
+        badge: "Badge",
+        cancel: "Cancel",
+        category: "Category",
+        close: "Close",
+        commonIcons: "Common icons",
+        compact: "Compact",
+        compactDisplayOptions: "Compact display options",
+        confirm: "Confirm",
+        create: "Create",
+        createPersistentNotifications: "Create persistent notifications",
+        critical: "Critical",
+        day: "day",
+        days: "days",
+        delete: "Delete",
+        dialPreview: "Dial preview updates while you edit",
+        displayItemCount: "Display item count",
+        displayMode: "Display mode",
+        dueToday: "Due today",
+        edit: "Edit",
+        editTracker: "Edit tracker",
+        high: "High",
+        icon: "Icon",
+        inDuration: "in {duration}",
+        lastDone: "Last done",
+        lifespan: "Lifespan",
+        lifespanDays: "Lifespan days",
+        loadingTrackers: "Loading trackers...",
+        low: "Low",
+        manager: "Manager",
+        medium: "Medium",
+        month: "month",
+        months: "months",
+        noTrackers: "No trackers yet. Add one to get started.",
+        noVisibleTasks: "No tasks are due in the current visibility window.",
+        notes: "Notes",
+        notifications: "Notifications",
+        notifyHour: "Notify hour",
+        overdue: "{duration} overdue",
+        passed: "{duration} passed",
+        reset: "Reset",
+        resetDone: "{title} reset.",
+        save: "Save",
+        searchIcons: "Search icons",
+        sendDueNotifications: "Send due notifications",
+        showAgeLifespan: "Show age/lifespan",
+        showDialSurfaces: "Show dial surfaces",
+        showNames: "Show names",
+        showNotes: "Show notes",
+        showSummary: "Show summary",
+        showTileBackground: "Show tile background",
+        showUrgency: "Show urgency",
+        showWhenDueWithin: "Show when due within days",
+        showWhileOverdue: "Show while overdue up to days",
+        savingNotificationSettings: "Saving notification settings...",
+        subtitle: "Circular dials for quick maintenance status at a glance",
+        tapAgainReset: "Tap again to reset",
+        tapAgainResetTitle: "Tap again to reset {title}",
+        title: "Title",
+        today: "today",
+        tomorrow: "tomorrow",
+        trackerTitle: "Tracker title",
+        trackersToDisplay: "Trackers to display",
+        trackerDisplayHelp: "Leave all unchecked to use automatic ordering. Compact and badge modes show up to the Display item count after visibility filtering.",
+        visibilityEmptyTitle: "Maintenance Task",
+        visibility: "Visibility",
+        week: "week",
+        weeks: "weeks",
+        year: "year",
+        years: "years",
+        yesterday: "yesterday",
+      },
+      nl: {
+        addTracker: "Tracker toevoegen",
+        age: "Leeftijd",
+        allIcons: "Alle iconen",
+        badge: "Badge",
+        cancel: "Annuleren",
+        category: "Categorie",
+        close: "Sluiten",
+        commonIcons: "Veelgebruikte iconen",
+        compact: "Compact",
+        compactDisplayOptions: "Compacte weergaveopties",
+        confirm: "Bevestigen",
+        create: "Maken",
+        createPersistentNotifications: "Blijvende meldingen maken",
+        critical: "Kritiek",
+        day: "dag",
+        days: "dagen",
+        delete: "Verwijderen",
+        dialPreview: "Voorbeeld wordt bijgewerkt tijdens het bewerken",
+        displayItemCount: "Aantal items weergeven",
+        displayMode: "Weergavemodus",
+        dueToday: "Vandaag nodig",
+        edit: "Bewerken",
+        editTracker: "Tracker bewerken",
+        high: "Hoog",
+        icon: "Icoon",
+        inDuration: "over {duration}",
+        lastDone: "Laatst gedaan",
+        lifespan: "Levensduur",
+        lifespanDays: "Levensduur in dagen",
+        loadingTrackers: "Trackers laden...",
+        low: "Laag",
+        manager: "Beheer",
+        medium: "Gemiddeld",
+        month: "maand",
+        months: "maanden",
+        noTrackers: "Nog geen trackers. Voeg er een toe om te beginnen.",
+        noVisibleTasks: "Geen taken binnen het huidige zichtbaarheidsvenster.",
+        notes: "Notities",
+        notifications: "Meldingen",
+        notifyHour: "Meldingstijd",
+        overdue: "{duration} te laat",
+        passed: "{duration} geleden",
+        reset: "Resetten",
+        resetDone: "{title} gereset.",
+        save: "Opslaan",
+        searchIcons: "Iconen zoeken",
+        sendDueNotifications: "Meldingen sturen voor taken die nodig zijn",
+        showAgeLifespan: "Leeftijd/levensduur tonen",
+        showDialSurfaces: "Meteroppervlakken tonen",
+        showNames: "Namen tonen",
+        showNotes: "Notities tonen",
+        showSummary: "Samenvatting tonen",
+        showTileBackground: "Tegelachtergrond tonen",
+        showUrgency: "Urgentie tonen",
+        showWhenDueWithin: "Tonen als nodig binnen dagen",
+        showWhileOverdue: "Te late taken tonen tot aantal dagen",
+        savingNotificationSettings: "Meldingsinstellingen opslaan...",
+        subtitle: "Ronde meters voor snel overzicht van onderhoud",
+        tapAgainReset: "Tik opnieuw om te resetten",
+        tapAgainResetTitle: "Tik opnieuw om {title} te resetten",
+        title: "Titel",
+        today: "vandaag",
+        tomorrow: "morgen",
+        trackerTitle: "Tracker titel",
+        trackersToDisplay: "Trackers om te tonen",
+        trackerDisplayHelp: "Laat alles uitgevinkt voor automatische volgorde. Compacte en badge-modi tonen tot het ingestelde aantal items na zichtbaarheidsfiltering.",
+        visibilityEmptyTitle: "Onderhoudstaak",
+        visibility: "Zichtbaarheid",
+        week: "week",
+        weeks: "weken",
+        year: "jaar",
+        years: "jaar",
+        yesterday: "gisteren",
+      },
+    };
+  }
+
   setConfig(config) {
     this._config = {
       mode: "manager",
@@ -227,6 +382,17 @@ class MaintenanceTrackerManager extends HTMLElement {
         await this._loadTrackers();
       });
     }
+  }
+
+  _language() {
+    const language = this._hass?.selectedLanguage || this._hass?.language || this._hass?.locale?.language || globalThis.navigator?.language || "en";
+    return String(language || "en").toLowerCase().split("-")[0];
+  }
+
+  _t(key, replacements = {}) {
+    const dictionaries = MaintenanceTrackerManager.TRANSLATIONS;
+    const template = dictionaries[this._language()]?.[key] || dictionaries.en[key] || key;
+    return template.replace(/\{(\w+)\}/g, (_match, name) => replacements[name] ?? "");
   }
 
   connectedCallback() {
@@ -327,7 +493,7 @@ class MaintenanceTrackerManager extends HTMLElement {
     if (visual >= 100) {
       return {
         priority: 0,
-        label: "🔴 Critical",
+        label: `🔴 ${this._t("critical")}`,
         color: "#ef4444",
         accent: "rgba(217,72,95,0.18)",
       };
@@ -335,7 +501,7 @@ class MaintenanceTrackerManager extends HTMLElement {
     if (visual >= 80) {
       return {
         priority: 1,
-        label: "🟠 High",
+        label: `🟠 ${this._t("high")}`,
         color: "#f97316",
         accent: "rgba(239,131,84,0.20)",
       };
@@ -343,14 +509,14 @@ class MaintenanceTrackerManager extends HTMLElement {
     if (visual >= 60) {
       return {
         priority: 2,
-        label: "🟡 Medium",
+        label: `🟡 ${this._t("medium")}`,
         color: "#eab308",
         accent: "rgba(233,196,106,0.20)",
       };
     }
     return {
       priority: 3,
-      label: "🟢 Low",
+      label: `🟢 ${this._t("low")}`,
       color: "#22c55e",
       accent: "rgba(42,157,143,0.18)",
     };
@@ -364,10 +530,10 @@ class MaintenanceTrackerManager extends HTMLElement {
     }
     const [critical, high, medium, low] = counts;
     const parts = [];
-    if (critical) parts.push(`${critical} critical`);
-    if (high) parts.push(`${high} high`);
-    if (medium) parts.push(`${medium} medium`);
-    if (low || !parts.length) parts.push(`${low} low`);
+    if (critical) parts.push(`${critical} ${this._t("critical").toLowerCase()}`);
+    if (high) parts.push(`${high} ${this._t("high").toLowerCase()}`);
+    if (medium) parts.push(`${medium} ${this._t("medium").toLowerCase()}`);
+    if (low || !parts.length) parts.push(`${low} ${this._t("low").toLowerCase()}`);
     return parts.join(" • ");
   }
 
@@ -423,49 +589,49 @@ class MaintenanceTrackerManager extends HTMLElement {
     const useFriendlyUnits = options.friendlyUnits !== false;
 
     if (overdueDays > 0) {
-      if (natural && overdueDays === 1) return "yesterday";
+      if (natural && overdueDays === 1) return this._t("yesterday");
       const overdueLabel = useFriendlyUnits
         ? this._formatFriendlyDuration(overdueDays)
         : this._formatDayCount(overdueDays);
-      return `${overdueLabel} overdue`;
+      return this._t("overdue", { duration: overdueLabel });
     }
     if (tracker.status === "due") {
-      return "today";
+      return this._t("today");
     }
     if (natural && daysRemaining === 1) {
-      return "tomorrow";
+      return this._t("tomorrow");
     }
     const remainingLabel = useFriendlyUnits
       ? this._formatFriendlyDuration(daysRemaining)
       : this._formatDayCount(daysRemaining);
-    return `in ${remainingLabel}`;
+    return this._t("inDuration", { duration: remainingLabel });
   }
 
   _formatDayCount(days) {
-    return `${days} day${days === 1 ? "" : "s"}`;
+    return `${days} ${this._t(days === 1 ? "day" : "days")}`;
   }
 
   _formatFriendlyDuration(days) {
     const value = Math.max(Number(days || 0), 0);
-    if (value === 0) return "0 days";
+    if (value === 0) return `0 ${this._t("days")}`;
     const units = [];
     let remaining = value;
 
     const years = Math.floor(remaining / 365);
     if (years > 0) {
-      units.push(`${years} year${years === 1 ? "" : "s"}`);
+      units.push(`${years} ${this._t(years === 1 ? "year" : "years")}`);
       remaining -= years * 365;
     }
 
     const months = Math.floor(remaining / 30);
     if (months > 0) {
-      units.push(`${months} month${months === 1 ? "" : "s"}`);
+      units.push(`${months} ${this._t(months === 1 ? "month" : "months")}`);
       remaining -= months * 30;
     }
 
     const weeks = Math.floor(remaining / 7);
     if (weeks > 0) {
-      units.push(`${weeks} week${weeks === 1 ? "" : "s"}`);
+      units.push(`${weeks} ${this._t(weeks === 1 ? "week" : "weeks")}`);
       remaining -= weeks * 7;
     }
 
@@ -975,7 +1141,7 @@ class MaintenanceTrackerManager extends HTMLElement {
     const lifespanDays = Number(tracker.lifespan_days || 0);
     const summaryLine =
       tracker.status === "due"
-        ? "Due today"
+        ? this._t("dueToday")
         : this._summaryText(tracker).replace(/^in /, "In ");
     const isManagerResetArmed = this._managerResetArmedId === tracker.id;
     const isManagerDeleteArmed = this._managerDeleteArmedId === tracker.id;
@@ -1004,16 +1170,16 @@ class MaintenanceTrackerManager extends HTMLElement {
               <div class="tracker-state-chip">${urgency.label}</div>
             </div>
             <div class="tracker-meta">
-              <span>Age: ${this._formatFriendlyDuration(ageDays)}</span>
-              <span>Lifespan: ${this._formatFriendlyDuration(lifespanDays)}</span>
+              <span>${this._t("age")}: ${this._formatFriendlyDuration(ageDays)}</span>
+              <span>${this._t("lifespan")}: ${this._formatFriendlyDuration(lifespanDays)}</span>
             </div>
           </div>
         </div>
         ${tracker.notes ? `<div class="tracker-notes">${tracker.notes}</div>` : ""}
         <div class="tracker-actions">
-          <button class="action ${isManagerResetArmed ? "action-danger" : "action-primary"}" data-action="reset" data-id="${tracker.id}">${isManagerResetArmed ? "Confirm" : "Reset"}</button>
-          <button class="action" data-action="edit" data-id="${tracker.id}">Edit</button>
-          <button class="action ${isManagerDeleteArmed ? "action-danger" : ""}" data-action="delete" data-id="${tracker.id}">${isManagerDeleteArmed ? "Confirm" : "Delete"}</button>
+          <button class="action ${isManagerResetArmed ? "action-danger" : "action-primary"}" data-action="reset" data-id="${tracker.id}">${isManagerResetArmed ? this._t("confirm") : this._t("reset")}</button>
+          <button class="action" data-action="edit" data-id="${tracker.id}">${this._t("edit")}</button>
+          <button class="action ${isManagerDeleteArmed ? "action-danger" : ""}" data-action="delete" data-id="${tracker.id}">${isManagerDeleteArmed ? this._t("confirm") : this._t("delete")}</button>
         </div>
       </div>
     `;
@@ -1038,14 +1204,14 @@ class MaintenanceTrackerManager extends HTMLElement {
     const compactIconColor = isResetArmed ? "#ffffff" : urgency.color;
     const compactCenterFillBg = isResetArmed ? "#d9485f" : null;
     return `
-      <button class="compact-tile ${showTileBackground ? "compact-tile-surface" : "compact-tile-plain"}" title="${isResetArmed ? `Tap again to reset ${tracker.title}` : `${tracker.title}: ${tracker.days_since_done} day${tracker.days_since_done === 1 ? "" : "s"} passed, ${urgency.label}`}" data-compact-id="${tracker.id}">
+      <button class="compact-tile ${showTileBackground ? "compact-tile-surface" : "compact-tile-plain"}" title="${isResetArmed ? this._t("tapAgainResetTitle", { title: tracker.title }) : `${tracker.title}: ${this._t("passed", { duration: this._formatDayCount(tracker.days_since_done) })}, ${urgency.label}`}" data-compact-id="${tracker.id}">
         <div class="compact-dial-wrap ${showDialBackground ? "compact-dial-wrap-solid" : "compact-dial-wrap-transparent"}" style="--tracker-color:${urgency.color};--tracker-accent:${urgency.accent};">
           <svg class="compact-dial" viewBox="0 0 60 60" aria-hidden="true">
             <circle class="dial-bg" cx="30" cy="30" r="24"></circle>
             <circle class="dial-progress" cx="30" cy="30" r="24" style="stroke:${urgency.color};stroke-dasharray:${circumference};stroke-dashoffset:${dashOffset};"></circle>
           </svg>
           <div class="compact-dial-center">
-            <div class="compact-dial-center-fill" style="color:${compactIconColor};${compactCenterFillBg ? `background:${compactCenterFillBg};` : ""}">
+            <div class="compact-dial-center-fill ${isResetArmed ? "compact-dial-center-fill-reset" : ""}" style="color:${compactIconColor};${compactCenterFillBg ? `background:${compactCenterFillBg};` : ""}">
               <ha-icon icon="${compactIcon}"></ha-icon>
             </div>
           </div>
@@ -1065,15 +1231,15 @@ class MaintenanceTrackerManager extends HTMLElement {
     const urgency = this._urgencyInfo(tracker);
     const isBadgeResetArmed = this._badgeResetArmedId === tracker.id;
     const badgeIcon = isBadgeResetArmed ? "mdi:refresh" : (tracker.icon || "mdi:hammer-wrench");
-    const badgeTitle = isBadgeResetArmed ? "Confirm" : tracker.title;
+    const badgeTitle = isBadgeResetArmed ? this._t("confirm") : tracker.title;
     const badgeSummary = isBadgeResetArmed
-      ? "Tap again to reset"
+      ? this._t("tapAgainReset")
       : this._summaryText(tracker, { natural: true });
     const badgeStyle = isBadgeResetArmed
       ? "--badge-accent:#ffffff;--badge-accent-bg:#d9485f;--badge-border:#d9485f;--badge-bg:#d9485f;--badge-text:#ffffff;--badge-summary:#ffffff;"
       : `--badge-accent:${urgency.color};--badge-accent-bg:${urgency.accent};`;
     return `
-      <button class="badge-tile ${isBadgeResetArmed ? "badge-tile-armed" : ""}" style="${badgeStyle}" title="${isBadgeResetArmed ? `Tap again to reset ${tracker.title}` : `${tracker.title}: ${this._summaryText(tracker, { natural: true })}`}" data-badge-id="${tracker.id}">
+      <button class="badge-tile ${isBadgeResetArmed ? "badge-tile-armed" : ""}" style="${badgeStyle}" title="${isBadgeResetArmed ? this._t("tapAgainResetTitle", { title: tracker.title }) : `${tracker.title}: ${this._summaryText(tracker, { natural: true })}`}" data-badge-id="${tracker.id}">
         <div class="badge-icon">
           <ha-icon icon="${badgeIcon}"></ha-icon>
         </div>
@@ -1093,8 +1259,8 @@ class MaintenanceTrackerManager extends HTMLElement {
           <ha-icon icon="mdi:calendar-check-outline"></ha-icon>
         </div>
         <div class="empty-state-copy">
-          <div class="empty-state-title">Maintenance Task</div>
-          <div class="empty-state-detail">No tasks are due in the current visibility window.</div>
+          <div class="empty-state-title">${this._t("visibilityEmptyTitle")}</div>
+          <div class="empty-state-detail">${this._t("noVisibleTasks")}</div>
         </div>
       </div>
     `;
@@ -1103,15 +1269,15 @@ class MaintenanceTrackerManager extends HTMLElement {
   _renderDialogIconPicker({ tracker, iconPickerMode, groupedIcons, allIcons, hasQuery }) {
     return `
       <div class="icon-picker-shell">
-        <label>Icon</label>
+        <label>${this._t("icon")}</label>
         <div class="icon-picker-bar">
           <div class="icon-picker-preview">
             <ha-icon icon="${tracker.icon || "mdi:hammer-wrench"}"></ha-icon>
           </div>
-          <input name="icon" id="icon-search-input" value="${this._dialog.iconQuery || ""}" placeholder="Search icons" autocomplete="off" autocapitalize="off" spellcheck="false" />
+          <input name="icon" id="icon-search-input" value="${this._dialog.iconQuery || ""}" placeholder="${this._t("searchIcons")}" autocomplete="off" autocapitalize="off" spellcheck="false" />
           <div class="icon-picker-actions">
-            <button type="button" class="action ${iconPickerMode === "common" ? "action-primary" : ""}" id="show-common-icons">Common icons</button>
-            <button type="button" class="action ${iconPickerMode === "all" ? "action-primary" : ""}" id="show-all-icons">All Icons</button>
+            <button type="button" class="action ${iconPickerMode === "common" ? "action-primary" : ""}" id="show-common-icons">${this._t("commonIcons")}</button>
+            <button type="button" class="action ${iconPickerMode === "all" ? "action-primary" : ""}" id="show-all-icons">${this._t("allIcons")}</button>
           </div>
         </div>
         ${this._dialog.iconPickerOpen ? `
@@ -1155,7 +1321,7 @@ class MaintenanceTrackerManager extends HTMLElement {
 
   _renderDialogMarkup({ contained, isEdit, tracker, previewTitle, previewIcon, previewCircumference, previewProgress, previewColor, iconPickerMode, groupedIcons, allIcons, hasQuery }) {
     const headerAction = contained
-      ? `<button type="button" class="action dialog-header-action" data-close-dialog>Close</button>`
+      ? `<button type="button" class="action dialog-header-action" data-close-dialog>${this._t("close")}</button>`
       : `<button class="icon-button" data-close-dialog>&times;</button>`;
     const shellClass = contained ? "dialog dialog-contained" : "dialog";
     const outerClass = contained ? "dialog-inline-shell" : "dialog-backdrop";
@@ -1164,7 +1330,7 @@ class MaintenanceTrackerManager extends HTMLElement {
       <div class="${outerClass}">
         <div class="${shellClass}">
           <div class="dialog-header">
-            <div class="dialog-title">${isEdit ? "Edit tracker" : "Add tracker"}</div>
+            <div class="dialog-title">${isEdit ? this._t("editTracker") : this._t("addTracker")}</div>
             ${headerAction}
           </div>
           <div class="dialog-preview">
@@ -1179,19 +1345,19 @@ class MaintenanceTrackerManager extends HTMLElement {
             </div>
             <div class="dialog-preview-copy">
               <div class="dialog-preview-title">${previewTitle}</div>
-              <div class="dialog-preview-subtitle">Dial preview updates while you edit</div>
+              <div class="dialog-preview-subtitle">${this._t("dialPreview")}</div>
             </div>
           </div>
           <form id="tracker-form">
-            <label>Title<input name="title" value="${tracker.title || ""}" required /></label>
+            <label>${this._t("title")}<input name="title" value="${tracker.title || ""}" required /></label>
             ${this._renderDialogIconPicker({ tracker, iconPickerMode, groupedIcons, allIcons, hasQuery })}
-            <label>Lifespan days<input name="lifespan_days" type="number" min="1" value="${tracker.lifespan_days || 7}" required /></label>
-            <label>Last done<input name="last_done" type="date" value="${tracker.last_done || ""}" required /></label>
-            <label>Category<input name="category" value="${tracker.category || ""}" /></label>
-            <label>Notes<textarea name="notes" rows="3">${tracker.notes || ""}</textarea></label>
+            <label>${this._t("lifespanDays")}<input name="lifespan_days" type="number" min="1" value="${tracker.lifespan_days || 7}" required /></label>
+            <label>${this._t("lastDone")}<input name="last_done" type="date" value="${tracker.last_done || ""}" required /></label>
+            <label>${this._t("category")}<input name="category" value="${tracker.category || ""}" /></label>
+            <label>${this._t("notes")}<textarea name="notes" rows="3">${tracker.notes || ""}</textarea></label>
             <div class="dialog-actions">
-              <button type="button" class="action" data-close-dialog>Cancel</button>
-              <button type="submit" class="action action-primary">${isEdit ? "Save" : "Create"}</button>
+              <button type="button" class="action" data-close-dialog>${this._t("cancel")}</button>
+              <button type="submit" class="action action-primary">${isEdit ? this._t("save") : this._t("create")}</button>
             </div>
             <div class="dialog-bottom-spacer" aria-hidden="true"></div>
           </form>
@@ -1205,7 +1371,7 @@ class MaintenanceTrackerManager extends HTMLElement {
     const contained = this._isBubblePopupContext();
     const tracker = this._dialog.tracker;
     const isEdit = this._dialog.mode === "edit";
-    const previewTitle = tracker.title || "Tracker title";
+    const previewTitle = tracker.title || this._t("trackerTitle");
     const previewIcon = tracker.icon || "mdi:hammer-wrench";
     const previewProgress = Math.max(
       0,
@@ -1274,7 +1440,7 @@ class MaintenanceTrackerManager extends HTMLElement {
         if (this._dialog) {
           this._dialog.tracker.title = titleInput.value;
         }
-        previewTitle.textContent = titleInput.value.trim() || "Tracker title";
+        previewTitle.textContent = titleInput.value.trim() || this._t("trackerTitle");
       });
     }
 
@@ -1357,7 +1523,7 @@ class MaintenanceTrackerManager extends HTMLElement {
     const displayTrackers = this._displayTrackers();
     const trackersMarkup = displayTrackers.length
       ? displayTrackers.map((tracker) => this._renderTracker(tracker)).join("")
-      : `<div class="empty-state">No trackers yet. Add one to get started.</div>`;
+      : `<div class="empty-state">${this._t("noTrackers")}</div>`;
     const isCompact = this._config.mode === "compact";
     const isBadge = this._config.mode === "badge";
     const hideForVisibility = (isCompact || isBadge) && !displayTrackers.length && this._preview !== true;
@@ -1544,6 +1710,15 @@ class MaintenanceTrackerManager extends HTMLElement {
         }
         .compact-dial-center-fill ha-icon {
           --mdc-icon-size: 22px;
+          width: 22px;
+          height: 22px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          line-height: 1;
+        }
+        .compact-dial-center-fill-reset ha-icon {
+          transform: translateY(0.5px);
         }
         .compact-meta {
           min-width: 0;
@@ -2065,6 +2240,8 @@ class MaintenanceTrackerManager extends HTMLElement {
           }
           .compact-dial-center-fill ha-icon {
             --mdc-icon-size: 20px;
+            width: 20px;
+            height: 20px;
           }
           .compact-title {
             font-size: 0.68rem;
@@ -2103,11 +2280,11 @@ class MaintenanceTrackerManager extends HTMLElement {
       <ha-card>
         <div class="shell">
           <div class="header">
-            ${(isCompact || isBadge) ? "" : `<div class="subtitle">${displayTrackers.length ? this._headerSummary() : "Circular dials for quick maintenance status at a glance"}</div>`}
-            ${(isCompact || isBadge) ? "" : `<button class="add-button" id="add-tracker">Add tracker</button>`}
+            ${(isCompact || isBadge) ? "" : `<div class="subtitle">${displayTrackers.length ? this._headerSummary() : this._t("subtitle")}</div>`}
+            ${(isCompact || isBadge) ? "" : `<button class="add-button" id="add-tracker">${this._t("addTracker")}</button>`}
           </div>
           ${this._error ? `<div class="error">${this._error}</div>` : ""}
-          ${this._loading ? `<div class="empty-state">Loading trackers...</div>` : isCompact ? `<div class="compact-shell">${compactMarkup}</div>` : isBadge ? `<div class="badge-shell">${badgeMarkup}</div>` : `<div class="grid">${trackersMarkup}</div>`}
+          ${this._loading ? `<div class="empty-state">${this._t("loadingTrackers")}</div>` : isCompact ? `<div class="compact-shell">${compactMarkup}</div>` : isBadge ? `<div class="badge-shell">${badgeMarkup}</div>` : `<div class="grid">${trackersMarkup}</div>`}
           ${this._renderDialog()}
         </div>
       </ha-card>
@@ -2272,6 +2449,17 @@ class MaintenanceTrackerManagerEditor extends HTMLElement {
       ...config,
     };
     this._render();
+  }
+
+  _language() {
+    const language = this._hass?.selectedLanguage || this._hass?.language || this._hass?.locale?.language || globalThis.navigator?.language || "en";
+    return String(language || "en").toLowerCase().split("-")[0];
+  }
+
+  _t(key, replacements = {}) {
+    const dictionaries = MaintenanceTrackerManager.TRANSLATIONS;
+    const template = dictionaries[this._language()]?.[key] || dictionaries.en[key] || key;
+    return template.replace(/\{(\w+)\}/g, (_match, name) => replacements[name] ?? "");
   }
 
   _normalizeSettings(settings) {
@@ -2453,43 +2641,43 @@ class MaintenanceTrackerManagerEditor extends HTMLElement {
       </style>
       <div class="stack">
         <label>
-          Display mode
+          ${this._t("displayMode")}
           <select id="mode">
-            <option value="manager" ${mode === "manager" ? "selected" : ""}>Manager</option>
-            <option value="compact" ${mode === "compact" ? "selected" : ""}>Compact</option>
-            <option value="badge" ${mode === "badge" ? "selected" : ""}>Badge</option>
+            <option value="manager" ${mode === "manager" ? "selected" : ""}>${this._t("manager")}</option>
+            <option value="compact" ${mode === "compact" ? "selected" : ""}>${this._t("compact")}</option>
+            <option value="badge" ${mode === "badge" ? "selected" : ""}>${this._t("badge")}</option>
           </select>
         </label>
         <label>
-          Display item count
+          ${this._t("displayItemCount")}
           <input id="compact-count" type="number" min="1" max="8" value="${Number(this._config?.compact_count || 8)}" />
         </label>
         <div class="picker">
-          <div class="picker-title">Visibility</div>
+          <div class="picker-title">${this._t("visibility")}</div>
           <label>
-            Show when due within days
+            ${this._t("showWhenDueWithin")}
             <input id="visibility-due-days" type="number" min="0" max="3650" value="${Number(this._config?.visibility_due_days ?? 3)}" />
           </label>
           <label>
-            Show while overdue up to days
+            ${this._t("showWhileOverdue")}
             <input id="visibility-overdue-days" type="number" min="0" max="3650" value="${Number(this._config?.visibility_overdue_days ?? 14)}" />
           </label>
         </div>
         <div class="picker">
-          <div class="picker-title">Notifications</div>
+          <div class="picker-title">${this._t("notifications")}</div>
           <div class="option-grid">
             <label class="picker-item">
               <input id="notify-on-due" type="checkbox" ${this._settings?.notify_on_due === true ? "checked" : ""} />
-              <span>Send due notifications</span>
+              <span>${this._t("sendDueNotifications")}</span>
             </label>
             <label class="picker-item">
               <input id="notify-persistent" type="checkbox" ${this._settings?.notify_persistent === true ? "checked" : ""} />
-              <span>Create persistent notifications</span>
+              <span>${this._t("createPersistentNotifications")}</span>
             </label>
           </div>
           <div class="inline-grid">
             <label>
-              Notify hour
+              ${this._t("notifyHour")}
               <input id="notify-hour" type="number" min="1" max="12" value="${notifyTime.hour12}" />
             </label>
             <label>
@@ -2500,45 +2688,45 @@ class MaintenanceTrackerManagerEditor extends HTMLElement {
               </select>
             </label>
           </div>
-          ${this._settingsSaving ? `<div class="help">Saving notification settings...</div>` : ""}
+          ${this._settingsSaving ? `<div class="help">${this._t("savingNotificationSettings")}</div>` : ""}
         </div>
         <div class="picker">
-          <div class="picker-title">Compact display options</div>
+          <div class="picker-title">${this._t("compactDisplayOptions")}</div>
           <div class="option-grid">
             <label class="picker-item">
               <input id="compact-show-names" type="checkbox" ${this._config?.compact_show_names !== false ? "checked" : ""} />
-              <span>Show names</span>
+              <span>${this._t("showNames")}</span>
             </label>
             <label class="picker-item">
               <input id="compact-show-age-lifespan" type="checkbox" ${this._config?.compact_show_age_lifespan !== false ? "checked" : ""} />
-              <span>Show age/lifespan</span>
+              <span>${this._t("showAgeLifespan")}</span>
             </label>
             <label class="picker-item">
               <input id="compact-show-summary" type="checkbox" ${this._config?.compact_show_summary === true ? "checked" : ""} />
-              <span>Show summary</span>
+              <span>${this._t("showSummary")}</span>
             </label>
             <label class="picker-item">
               <input id="compact-show-notes" type="checkbox" ${this._config?.compact_show_notes === true ? "checked" : ""} />
-              <span>Show notes</span>
+              <span>${this._t("showNotes")}</span>
             </label>
             <label class="picker-item">
               <input id="compact-show-urgency" type="checkbox" ${this._config?.compact_show_urgency === true ? "checked" : ""} />
-              <span>Show urgency</span>
+              <span>${this._t("showUrgency")}</span>
             </label>
             <label class="picker-item">
               <input id="compact-show-tile-background" type="checkbox" ${this._config?.compact_show_tile_background !== false ? "checked" : ""} />
-              <span>Show tile background</span>
+              <span>${this._t("showTileBackground")}</span>
             </label>
             <label class="picker-item">
               <input id="compact-show-dial-background" type="checkbox" ${this._config?.compact_show_dial_background !== false ? "checked" : ""} />
-              <span>Show dial surfaces</span>
+              <span>${this._t("showDialSurfaces")}</span>
             </label>
           </div>
         </div>
         <div class="picker">
-          <div class="picker-title">Trackers to display</div>
-          <div class="help">Leave all unchecked to use automatic ordering. Compact and badge modes show up to the Display item count after visibility filtering.</div>
-          ${this._loading ? `<div class="help">Loading trackers...</div>` : this._trackers.length ? `
+          <div class="picker-title">${this._t("trackersToDisplay")}</div>
+          <div class="help">${this._t("trackerDisplayHelp")}</div>
+          ${this._loading ? `<div class="help">${this._t("loadingTrackers")}</div>` : this._trackers.length ? `
             <div class="picker-grid">
               ${this._trackers.map((tracker) => `
                 <label class="picker-item">
@@ -2547,7 +2735,7 @@ class MaintenanceTrackerManagerEditor extends HTMLElement {
                 </label>
               `).join("")}
             </div>
-          ` : `<div class="help">No trackers available yet.</div>`}
+          ` : `<div class="help">${this._t("noTrackers")}</div>`}
         </div>
       </div>
     `;

@@ -106,3 +106,13 @@ test("delete and reset service calls use the public tracker field", async () => 
     },
   ]);
 });
+
+test("display strings follow Home Assistant selected language", () => {
+  const manager = new MaintenanceTrackerManager();
+  manager._hass = { selectedLanguage: "nl" };
+
+  assert.equal(manager._t("reset"), "Resetten");
+  assert.equal(manager._summaryText({ status: "due" }), "vandaag");
+  assert.equal(manager._summaryText({ days_remaining: 14 }), "over 2 weken");
+  assert.equal(manager._summaryText({ days_overdue: 1 }, { natural: true }), "gisteren");
+});
