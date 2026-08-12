@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.11] - 2026-08-12
+
+### Added
+- Added localized frontend strings for the card UI, editor, dialog, controls, and status summaries.
+
+### Fixed
+- Centered the compact reset icon so the control renders as a balanced square button.
+
 ## [0.1.10] - 2026-06-27
 
 ### Fixed
