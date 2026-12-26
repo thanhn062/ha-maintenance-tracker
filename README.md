@@ -35,20 +35,25 @@ The intended flow is simple:
 
 That is why visibility filtering is such a core part of the experience.
 
-After you create a task in **Manager** mode, it stays out of sight until it enters the visibility window you define. That way, your Home Assistant dashboard stays useful instead of becoming a wall of maintenance reminders you unconsciously ignore. Since it already lives in a space you check every day, whether on your phone or on a wall-mounted display, it becomes the right surface for these tasks at the right time.
+**Manager** shows your full tracker list and gives you a place to add, edit, reset, and delete tasks. Use categories to make separate Manager cards for different parts of your home. **Compact** and **Badge** cards use the visibility window, so they appear when a task is nearly due or overdue.
 
 The goal is simple: make recurring maintenance tracking feel practical, low-friction, and easy to keep up with over time.
 
 ## Features
 
 ### Display Modes
+
 - Manager
 - Compact
 - Badge
 
 ### Highlights
+
 - Integration-owned JSON storage
 - Full create, update, reset, and delete task flow
+- Wrapping category filters in Manager mode, or one category per Manager card
+- Optional Manager title, searchable icon, color, and colored outline or background
+- Adjustable background color strength with a reset to theme-aware defaults
 - Highly customizable compact card content
 - Full MDI icon selection
 - Expressive colored circular progress bars
@@ -56,18 +61,34 @@ The goal is simple: make recurring maintenance tracking feel practical, low-fric
 - Notification settings
 - In-line reset with confirmation in all modes
 
+## Organize Manager Cards
+
+Give trackers a category when you create or edit them. In the card editor, set **Display mode** to **Manager**, then choose a **Category**:
+
+- **All** shows category bubbles that wrap onto new rows. Select a bubble to see that category.
+- A specific category gives you a dedicated card. New trackers in that category appear there automatically, and **Add tracker** fills in the category for you.
+
+The critical, high, medium, and low totals follow the trackers shown in the card. You can turn on **Manager title and icon** for a custom heading and searchable MDI icon. **Manager style** and **Manager color** work with or without that heading.
+
+For **Colored background**, use **Background color strength** to adjust the tint in both light and dark modes. **Reset** restores the defaults: 20% in light mode and 50% in dark mode. Choose the Default color to leave the card uncolored.
+
+In **Compact** mode, the **Category** display option adds each tracker's category to its tile; it does not filter which trackers appear.
+
 ## Intended Workflow
 
 This integration was designed to feel as close to “set it and forget it” as possible:
 
 1. Create the task
-2. Set the visibility filter
+2. Set the visibility filter for Compact or Badge cards
 3. Complete the task when it becomes due or visible on your dashboard
 4. Repeat
 
 For the best experience, I recommend placing the Manager card inside a Bubble Card pop-up.
+
 ## Media
+
 ### Card content
+
 <img width="500" height="auto" alt="card content" src="https://github.com/user-attachments/assets/e9b04c80-3dd9-4c96-b298-d180474c9e8c" />
 
 ### Demo
@@ -116,6 +137,7 @@ type: custom:maintenance-tracker-manager
 From there, open the card and press `Add tracker` to create your first maintenance task.
 
 ## Automation
+
 For automations, scripts, or NFC tags, use the tracker slug as the service value:
 
 - `Bedsheets` -> `bedsheets`

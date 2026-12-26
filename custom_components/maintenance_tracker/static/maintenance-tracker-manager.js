@@ -10,6 +10,13 @@ class MaintenanceTrackerManager extends HTMLElement {
       visibility_due_days: 3,
       visibility_overdue_days: 14,
       selected_trackers: [],
+      manager_category: "",
+      manager_title: "",
+      manager_color: "",
+      manager_style: "outline",
+      manager_background_strength: null,
+      manager_icon: "mdi:format-list-bulleted",
+      manager_show_title_icon: false,
       compact_show_names: true,
       compact_show_age_lifespan: true,
       compact_show_summary: true,
@@ -17,6 +24,7 @@ class MaintenanceTrackerManager extends HTMLElement {
       compact_show_urgency: false,
       compact_show_tile_background: true,
       compact_show_dial_background: false,
+      compact_show_category: false,
     };
   }
 
@@ -41,6 +49,7 @@ class MaintenanceTrackerManager extends HTMLElement {
     this._eventUnsubscribe = null;
     this._subscribedHass = null;
     this._preview = false;
+    this._activeCategory = "";
     this._boundDocumentPointerHandler = this._handleDocumentPointer.bind(this);
     this._boundDialogViewportHandler = this._handleDialogViewportChange.bind(this);
   }
@@ -81,6 +90,27 @@ class MaintenanceTrackerManager extends HTMLElement {
       "mdi:car-cog",
       "mdi:car-wrench"
     ];
+  }
+
+  static get MANAGER_COLORS() {
+    return [
+      { name: "Default", value: "" },
+      { name: "Red", value: "#e53935", header: "#c62828" },
+      { name: "Orange", value: "#ef6c00", header: "#a84800" },
+      { name: "Amber", value: "#ffb300", header: "#805600" },
+      { name: "Green", value: "#43a047", header: "#2e7d32" },
+      { name: "Teal", value: "#2a9d8f", header: "#00796b" },
+      { name: "Blue", value: "#1e88e5", header: "#1565c0" },
+      { name: "Purple", value: "#8e24aa", header: "#7b1fa2" },
+      { name: "Gray", value: "#78909c", header: "#455a64" },
+    ];
+  }
+
+  static normalizeBackgroundStrength(value, darkMode = false) {
+    const defaultStrength = darkMode ? 50 : 20;
+    if (value === null || value === undefined || value === "") return defaultStrength;
+    const strength = Number(value);
+    return Number.isFinite(strength) ? Math.max(10, Math.min(70, Math.round(strength / 5) * 5)) : defaultStrength;
   }
 
   static get ICON_SEARCH_ALIASES() {
@@ -231,10 +261,22 @@ class MaintenanceTrackerManager extends HTMLElement {
         loadingTrackers: "Loading trackers...",
         low: "Low",
         manager: "Manager",
+        managerCategory: "Category",
+        managerTitle: "Manager title",
+        managerColor: "Manager color",
+        managerStyle: "Manager style",
+        coloredOutline: "Colored outline",
+        coloredBackground: "Colored background",
+        backgroundColorStrength: "Background color strength",
+        backgroundColorStrengthDefault: "Default: 20% light · 50% dark",
+        managerIcon: "Manager icon",
+        showManagerTitleIcon: "Manager title and icon",
         medium: "Medium",
         month: "month",
         months: "months",
         noTrackers: "No trackers yet. Add one to get started.",
+        noCategoryTrackers: "No trackers in this category yet.",
+        allCategories: "All",
         noVisibleTasks: "No tasks are due in the current visibility window.",
         notes: "Notes",
         notifications: "Notifications",
@@ -246,13 +288,14 @@ class MaintenanceTrackerManager extends HTMLElement {
         save: "Save",
         searchIcons: "Search icons",
         sendDueNotifications: "Send due notifications",
-        showAgeLifespan: "Show age/lifespan",
-        showDialSurfaces: "Show dial surfaces",
-        showNames: "Show names",
-        showNotes: "Show notes",
-        showSummary: "Show summary",
-        showTileBackground: "Show tile background",
-        showUrgency: "Show urgency",
+        showAgeLifespan: "Age/lifespan",
+        showCategory: "Category",
+        showDialSurfaces: "Dial surfaces",
+        showNames: "Names",
+        showNotes: "Notes",
+        showSummary: "Summary",
+        showTileBackground: "Tile background",
+        showUrgency: "Urgency",
         showWhenDueWithin: "Show when due within days",
         showWhileOverdue: "Show while overdue up to days",
         savingNotificationSettings: "Saving notification settings...",
@@ -264,6 +307,7 @@ class MaintenanceTrackerManager extends HTMLElement {
         tomorrow: "tomorrow",
         trackerTitle: "Tracker title",
         trackersToDisplay: "Trackers to display",
+        categoryDisplayHelp: "This card automatically shows every tracker in the selected category, including new ones.",
         trackerDisplayHelp: "Leave all unchecked to use automatic ordering. Compact and badge modes show up to the Display item count after visibility filtering.",
         visibilityEmptyTitle: "Maintenance Task",
         visibility: "Visibility",
@@ -306,10 +350,22 @@ class MaintenanceTrackerManager extends HTMLElement {
         loadingTrackers: "Trackers laden...",
         low: "Laag",
         manager: "Beheer",
+        managerCategory: "Categorie",
+        managerTitle: "Beheertitel",
+        managerColor: "Beheerkleur",
+        managerStyle: "Beheerstijl",
+        coloredOutline: "Gekleurde rand",
+        coloredBackground: "Gekleurde achtergrond",
+        backgroundColorStrength: "Sterkte achtergrondkleur",
+        backgroundColorStrengthDefault: "Standaard: 20% licht · 50% donker",
+        managerIcon: "Beheerpictogram",
+        showManagerTitleIcon: "Beheertitel en pictogram",
         medium: "Gemiddeld",
         month: "maand",
         months: "maanden",
         noTrackers: "Nog geen trackers. Voeg er een toe om te beginnen.",
+        noCategoryTrackers: "Nog geen trackers in deze categorie.",
+        allCategories: "Alles",
         noVisibleTasks: "Geen taken binnen het huidige zichtbaarheidsvenster.",
         notes: "Notities",
         notifications: "Meldingen",
@@ -321,13 +377,14 @@ class MaintenanceTrackerManager extends HTMLElement {
         save: "Opslaan",
         searchIcons: "Iconen zoeken",
         sendDueNotifications: "Meldingen sturen voor taken die nodig zijn",
-        showAgeLifespan: "Leeftijd/levensduur tonen",
-        showDialSurfaces: "Meteroppervlakken tonen",
-        showNames: "Namen tonen",
-        showNotes: "Notities tonen",
-        showSummary: "Samenvatting tonen",
-        showTileBackground: "Tegelachtergrond tonen",
-        showUrgency: "Urgentie tonen",
+        showAgeLifespan: "Leeftijd/levensduur",
+        showCategory: "Categorie",
+        showDialSurfaces: "Meteroppervlakken",
+        showNames: "Namen",
+        showNotes: "Notities",
+        showSummary: "Samenvatting",
+        showTileBackground: "Tegelachtergrond",
+        showUrgency: "Urgentie",
         showWhenDueWithin: "Tonen als nodig binnen dagen",
         showWhileOverdue: "Te late taken tonen tot aantal dagen",
         savingNotificationSettings: "Meldingsinstellingen opslaan...",
@@ -339,6 +396,7 @@ class MaintenanceTrackerManager extends HTMLElement {
         tomorrow: "morgen",
         trackerTitle: "Tracker titel",
         trackersToDisplay: "Trackers om te tonen",
+        categoryDisplayHelp: "Deze kaart toont automatisch alle trackers in de gekozen categorie, ook nieuwe.",
         trackerDisplayHelp: "Laat alles uitgevinkt voor automatische volgorde. Compacte en badge-modi tonen tot het ingestelde aantal items na zichtbaarheidsfiltering.",
         visibilityEmptyTitle: "Onderhoudstaak",
         visibility: "Zichtbaarheid",
@@ -356,6 +414,13 @@ class MaintenanceTrackerManager extends HTMLElement {
       mode: "manager",
       compact_count: 8,
       selected_trackers: [],
+      manager_category: "",
+      manager_title: "",
+      manager_color: "",
+      manager_style: "outline",
+      manager_background_strength: null,
+      manager_icon: "mdi:format-list-bulleted",
+      manager_show_title_icon: false,
       compact_show_names: true,
       compact_show_age_lifespan: true,
       compact_show_summary: true,
@@ -363,13 +428,16 @@ class MaintenanceTrackerManager extends HTMLElement {
       compact_show_urgency: false,
       compact_show_tile_background: true,
       compact_show_dial_background: false,
+      compact_show_category: false,
       ...config,
     };
+    this._updateManagerTint();
     this._render();
   }
 
   set hass(hass) {
     this._hass = hass;
+    this._updateManagerTint();
     this._ensureEventSubscription();
     if (this._dialog && this._suspendTrackerRefresh) {
       return;
@@ -382,6 +450,15 @@ class MaintenanceTrackerManager extends HTMLElement {
         await this._loadTrackers();
       });
     }
+  }
+
+  _updateManagerTint() {
+    const darkMode = this._hass?.themes?.darkMode === true;
+    const tintBase = darkMode
+      ? "color-mix(in srgb, var(--mt-surface-base) 92%, var(--primary-text-color) 8%)"
+      : "var(--mt-surface-base)";
+    this.style.setProperty("--mt-manager-tint-base", tintBase);
+    this.style.setProperty("--mt-manager-tint-strength", `${MaintenanceTrackerManager.normalizeBackgroundStrength(this._config.manager_background_strength, darkMode)}%`);
   }
 
   _language() {
@@ -522,27 +599,33 @@ class MaintenanceTrackerManager extends HTMLElement {
     };
   }
 
-  _headerSummary() {
+  _headerSummary(trackers = this._trackers) {
     const counts = [0, 0, 0, 0];
-    for (const tracker of this._trackers) {
+    for (const tracker of trackers) {
       const priority = this._urgencyInfo(tracker).priority;
       counts[priority] = (counts[priority] || 0) + 1;
     }
-    const [critical, high, medium, low] = counts;
-    const parts = [];
-    if (critical) parts.push(`${critical} ${this._t("critical").toLowerCase()}`);
-    if (high) parts.push(`${high} ${this._t("high").toLowerCase()}`);
-    if (medium) parts.push(`${medium} ${this._t("medium").toLowerCase()}`);
-    if (low || !parts.length) parts.push(`${low} ${this._t("low").toLowerCase()}`);
-    return parts.join(" • ");
+    return counts.map((count, priority) => {
+      if (!count) return "";
+      const names = ["critical", "high", "medium", "low"];
+      const name = names[priority];
+      return `<span class="summary-item summary-${name}"><span class="summary-dot" aria-hidden="true"></span><strong>${count}</strong> ${this._t(name).toLowerCase()}</span>`;
+    }).join("");
   }
 
   _displayTrackers() {
     const selected = Array.isArray(this._config.selected_trackers) ? this._config.selected_trackers : [];
     const selectedSet = new Set(selected.map((item) => `${item}`.trim().toLowerCase()).filter(Boolean));
-    const visible = selectedSet.size
+    const fixedCategory = this._config.mode === "manager" && `${this._config.manager_category || ""}`.trim();
+    let visible = selectedSet.size && !fixedCategory
       ? this._trackers.filter((tracker) => selectedSet.has(this._trackerHandle(tracker).toLowerCase()))
       : [...this._trackers];
+    const category = this._config.mode === "manager" && this._config.manager_category
+      ? `${this._config.manager_category}`.trim()
+      : this._activeCategory;
+    if (this._config.mode === "manager" && category) {
+      visible = visible.filter((tracker) => `${tracker.category || ""}`.trim().toLocaleLowerCase() === category.toLocaleLowerCase());
+    }
     if (this._config.mode === "compact" || this._config.mode === "badge") {
       const dueDays = Math.max(0, Number(this._config.visibility_due_days ?? 3));
       const overdueDays = Math.max(0, Number(this._config.visibility_overdue_days ?? 14));
@@ -560,6 +643,26 @@ class MaintenanceTrackerManager extends HTMLElement {
 
   _trackerHandle(tracker) {
     return `${tracker?.slug || tracker?.id || ""}`.trim();
+  }
+
+  _categoryFilterTrackers() {
+    const selected = new Set((this._config.selected_trackers || []).map((item) => `${item}`.trim().toLowerCase()).filter(Boolean));
+    return selected.size
+      ? this._trackers.filter((tracker) => selected.has(this._trackerHandle(tracker).toLowerCase()))
+      : this._trackers;
+  }
+
+  _categoryOptions() {
+    const categories = new Map();
+    for (const tracker of this._categoryFilterTrackers()) {
+      const category = `${tracker.category || ""}`.trim();
+      if (category && !categories.has(category.toLocaleLowerCase())) categories.set(category.toLocaleLowerCase(), category);
+    }
+    return [...categories.values()].sort((a, b) => a.localeCompare(b));
+  }
+
+  _escapeHtml(value) {
+    return `${value}`.replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
   }
 
   _sortTrackers(trackers) {
@@ -655,7 +758,7 @@ class MaintenanceTrackerManager extends HTMLElement {
           lifespan_days: 7,
           last_done: localToday,
           notes: "",
-          category: "",
+          category: this._config.mode === "manager" && this._config.manager_category ? this._config.manager_category : this._activeCategory,
         };
     this._dialog = {
       mode,
@@ -1163,11 +1266,13 @@ class MaintenanceTrackerManager extends HTMLElement {
           <div class="tracker-main">
             <div class="tracker-title-row">
               <div class="tracker-title">${tracker.title}</div>
-              ${tracker.category ? `<div class="tracker-category">${tracker.category}</div>` : ""}
+              <div class="tracker-labels">
+                <div class="tracker-state-chip">${urgency.label}</div>
+                ${tracker.category ? `<div class="tracker-category">${tracker.category}</div>` : ""}
+              </div>
             </div>
             <div class="tracker-status-row">
               <div class="tracker-status" style="color:${color};">${summaryLine}</div>
-              <div class="tracker-state-chip">${urgency.label}</div>
             </div>
             <div class="tracker-meta">
               <span>${this._t("age")}: ${this._formatFriendlyDuration(ageDays)}</span>
@@ -1193,6 +1298,7 @@ class MaintenanceTrackerManager extends HTMLElement {
     const ageDays = Number(tracker.days_since_done || 0);
     const lifespanDays = Number(tracker.lifespan_days || 0);
     const showNames = this._config.compact_show_names !== false;
+    const showCategory = this._config.compact_show_category === true;
     const showAgeLifespan = this._config.compact_show_age_lifespan !== false;
     const showSummary = this._config.compact_show_summary === true;
     const showNotes = this._config.compact_show_notes === true;
@@ -1218,6 +1324,7 @@ class MaintenanceTrackerManager extends HTMLElement {
         </div>
         <div class="compact-meta">
           ${showNames ? `<div class="compact-title">${tracker.title}</div>` : ""}
+          ${showCategory && tracker.category ? `<div class="compact-category">${this._escapeHtml(tracker.category)}</div>` : ""}
           ${showAgeLifespan ? `<div class="compact-subtitle">${ageDays}/${lifespanDays}</div>` : ""}
           ${showSummary ? `<div class="compact-summary">${this._summaryText(tracker, { natural: true })}</div>` : ""}
           ${showNotes && tracker.notes ? `<div class="compact-notes">${tracker.notes}</div>` : ""}
@@ -1520,12 +1627,30 @@ class MaintenanceTrackerManager extends HTMLElement {
   }
 
   _render() {
+    const categories = this._categoryOptions();
+    const filterableTrackers = this._categoryFilterTrackers();
+    const categoryCounts = new Map();
+    for (const tracker of filterableTrackers) {
+      const key = `${tracker.category || ""}`.trim().toLocaleLowerCase();
+      if (key) categoryCounts.set(key, (categoryCounts.get(key) || 0) + 1);
+    }
+    if (this._activeCategory && !categories.some((category) => category.toLocaleLowerCase() === this._activeCategory.toLocaleLowerCase())) {
+      this._activeCategory = "";
+    }
     const displayTrackers = this._displayTrackers();
     const trackersMarkup = displayTrackers.length
       ? displayTrackers.map((tracker) => this._renderTracker(tracker)).join("")
-      : `<div class="empty-state">${this._t("noTrackers")}</div>`;
+      : `<div class="empty-state">${this._t(this._activeCategory || this._config.manager_category ? "noCategoryTrackers" : "noTrackers")}</div>`;
     const isCompact = this._config.mode === "compact";
     const isBadge = this._config.mode === "badge";
+    const isManager = !isCompact && !isBadge;
+    const showCategoryFilters = isManager && !this._config.manager_category;
+    const managerColors = MaintenanceTrackerManager.MANAGER_COLORS;
+    const managerColorOption = managerColors.find((item) => item.value === this._config.manager_color);
+    const managerColor = managerColorOption?.value || "";
+    const managerHeaderColor = managerColorOption?.header || "";
+    const managerTitle = `${this._config.manager_title || this._config.manager_category || "Maintenance Tracker"}`.trim();
+    const managerIcon = /^mdi:[a-z0-9-]+$/.test(this._config.manager_icon || "") ? this._config.manager_icon : "mdi:format-list-bulleted";
     const hideForVisibility = (isCompact || isBadge) && !displayTrackers.length && this._preview !== true;
     this.style.display = hideForVisibility ? "none" : "block";
 
@@ -1574,14 +1699,126 @@ class MaintenanceTrackerManager extends HTMLElement {
         }
         .header {
           display: flex;
+          flex-wrap: wrap;
           align-items: center;
           justify-content: flex-end;
           gap: 12px;
           margin-bottom: 12px;
         }
+        .manager-heading {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          min-width: 0;
+          font-size: 1.18rem;
+          font-weight: 700;
+          line-height: 1.2;
+        }
+        .manager-heading span { overflow-wrap: anywhere; }
+        .manager-heading ha-icon { flex: 0 0 auto; --mdc-icon-size: 25px; }
+        .shell.manager-colored {
+          border: 2px solid var(--mt-manager-accent);
+          border-radius: 18px;
+          padding: 12px;
+        }
+        .shell.manager-background {
+          border-radius: 18px;
+          padding: 14px;
+          background: color-mix(in srgb, var(--mt-manager-accent) var(--mt-manager-tint-strength, 20%), var(--mt-manager-tint-base, var(--mt-surface-base)));
+        }
+        .manager-colored .header-with-title,
+        .manager-background .header-with-title {
+          background: var(--mt-manager-header);
+          border-radius: 12px;
+          padding: 10px;
+          margin-bottom: 8px;
+        }
+        .manager-title-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          width: 100%;
+          flex-wrap: wrap;
+        }
         .subtitle {
           color: var(--secondary-text-color);
           font-size: 0.92rem;
+        }
+        .summary-inline,
+        .manager-summary {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: flex-end;
+          gap: 6px;
+          text-align: right;
+        }
+        .summary-item {
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+          border: 1px solid var(--divider-color, rgba(127,127,127,0.2));
+          border-radius: 999px;
+          padding: 4px 8px;
+          background: var(--mt-surface-raised);
+          color: var(--primary-text-color);
+          font-size: 0.78rem;
+          line-height: 1.2;
+          white-space: nowrap;
+        }
+        .summary-item strong { font-variant-numeric: tabular-nums; }
+        .summary-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: var(--summary-color);
+          flex: 0 0 auto;
+        }
+        .summary-critical { --summary-color: #ef4444; }
+        .summary-high { --summary-color: #f97316; }
+        .summary-medium { --summary-color: #eab308; }
+        .summary-low { --summary-color: #22c55e; }
+        .manager-summary {
+          margin-bottom: 12px;
+        }
+        .category-filters {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: flex-start;
+          gap: 8px;
+          margin: 0 0 14px;
+        }
+        .category-filter {
+          border: 1px solid var(--divider-color, rgba(127,127,127,0.3));
+          border-radius: 999px;
+          min-height: 36px;
+          max-width: 100%;
+          padding: 7px 13px;
+          background: var(--mt-surface-subtle);
+          color: var(--primary-text-color);
+          font: inherit;
+          line-height: 1.3;
+          overflow-wrap: anywhere;
+          text-align: center;
+          cursor: pointer;
+        }
+        .category-filter[aria-pressed="true"] {
+          border-color: #0f766e;
+          background: #0f766e;
+          color: white;
+        }
+        .category-count {
+          display: inline-block;
+          margin-inline-start: 7px;
+          font-size: 0.76rem;
+          font-weight: 700;
+          font-variant-numeric: tabular-nums;
+          opacity: 0.75;
+        }
+        .category-filter:focus-visible,
+        .add-button:focus-visible {
+          outline: 3px solid var(--primary-color, #0f766e);
+          outline-offset: 3px;
         }
         .grid {
           display: grid;
@@ -1731,6 +1968,12 @@ class MaintenanceTrackerManager extends HTMLElement {
           line-height: 1.15;
           word-break: break-word;
         }
+        .compact-category {
+          font-size: 0.66rem;
+          color: var(--secondary-text-color);
+          line-height: 1.15;
+          overflow-wrap: anywhere;
+        }
         .compact-subtitle {
           font-size: 0.68rem;
           color: var(--primary-text-color);
@@ -1772,7 +2015,6 @@ class MaintenanceTrackerManager extends HTMLElement {
           width: 92px;
           height: 92px;
           flex: 0 0 92px;
-          filter: drop-shadow(0 10px 18px rgba(0,0,0,0.12));
         }
         .dial {
           width: 92px;
@@ -1821,13 +2063,23 @@ class MaintenanceTrackerManager extends HTMLElement {
         }
         .tracker-title-row {
           display: flex;
-          align-items: center;
+          align-items: flex-start;
           justify-content: space-between;
           gap: 8px;
         }
         .tracker-title {
           font-size: 1rem;
           font-weight: 700;
+          min-width: 0;
+          flex: 1;
+          overflow-wrap: anywhere;
+        }
+        .tracker-labels {
+          display: flex;
+          flex: 0 0 auto;
+          flex-direction: column;
+          align-items: flex-end;
+          gap: 5px;
         }
         .tracker-category {
           font-size: 0.75rem;
@@ -1843,10 +2095,6 @@ class MaintenanceTrackerManager extends HTMLElement {
         }
         .tracker-status-row {
           margin-top: 6px;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 10px;
         }
         .tracker-state-chip {
           font-size: 0.72rem;
@@ -1884,6 +2132,25 @@ class MaintenanceTrackerManager extends HTMLElement {
           gap: 8px;
           margin-top: 14px;
           flex-wrap: wrap;
+        }
+        .tracker-actions {
+          border-top: 1px solid var(--divider-color, rgba(127,127,127,0.2));
+          padding-top: 12px;
+        }
+        .tracker-actions .action {
+          border: 1px solid var(--divider-color, rgba(127,127,127,0.3));
+          background: transparent;
+          padding: 7px 12px;
+        }
+        .tracker-actions .action-primary {
+          border-color: #0f766e;
+          background: #0f766e;
+          color: white;
+        }
+        .tracker-actions .action-danger {
+          border-color: #d9485f;
+          background: rgba(217,72,95,0.12);
+          color: #d9485f;
         }
         .dialog-actions {
           display: grid;
@@ -2278,11 +2545,17 @@ class MaintenanceTrackerManager extends HTMLElement {
         }
       </style>
       <ha-card>
-        <div class="shell">
-          <div class="header">
-            ${(isCompact || isBadge) ? "" : `<div class="subtitle">${displayTrackers.length ? this._headerSummary() : this._t("subtitle")}</div>`}
-            ${(isCompact || isBadge) ? "" : `<button class="add-button" id="add-tracker">${this._t("addTracker")}</button>`}
+        <div class="shell ${isManager && managerColor ? (this._config.manager_style === "background" ? "manager-background" : "manager-colored") : ""}" ${isManager && managerColor ? `style="--mt-manager-accent:${managerColor};--mt-manager-header:${managerHeaderColor}"` : ""}>
+          <div class="header ${isManager && this._config.manager_show_title_icon === true ? "header-with-title" : ""}">
+            ${isManager && this._config.manager_show_title_icon === true ? `<div class="manager-title-row"><div class="manager-heading" style="color:${managerColor ? "#ffffff" : "var(--primary-text-color)"}"><ha-icon icon="${managerIcon}"></ha-icon><span>${this._escapeHtml(managerTitle)}</span></div><button class="add-button" id="add-tracker">${this._t("addTracker")}</button></div>` : ""}
+            ${isManager && this._config.manager_show_title_icon !== true ? `<div class="subtitle ${displayTrackers.length ? "summary-inline" : ""}">${displayTrackers.length ? this._headerSummary(displayTrackers) : this._t("subtitle")}</div>` : ""}
+            ${isManager && this._config.manager_show_title_icon !== true ? `<button class="add-button" id="add-tracker">${this._t("addTracker")}</button>` : ""}
           </div>
+          ${isManager && this._config.manager_show_title_icon === true ? `<div class="subtitle manager-summary">${displayTrackers.length ? this._headerSummary(displayTrackers) : this._t("subtitle")}</div>` : ""}
+          ${(showCategoryFilters && categories.length) ? `<div class="category-filters" role="group" aria-label="${this._t("category")}">
+            <button class="category-filter" type="button" data-category-index="-1" aria-pressed="${!this._activeCategory}">${this._t("allCategories")}<span class="category-count">${filterableTrackers.length}</span></button>
+            ${categories.map((category, index) => `<button class="category-filter" type="button" data-category-index="${index}" aria-pressed="${category.toLocaleLowerCase() === this._activeCategory.toLocaleLowerCase()}">${this._escapeHtml(category)}<span class="category-count">${categoryCounts.get(category.toLocaleLowerCase()) || 0}</span></button>`).join("")}
+          </div>` : ""}
           ${this._error ? `<div class="error">${this._error}</div>` : ""}
           ${this._loading ? `<div class="empty-state">${this._t("loadingTrackers")}</div>` : isCompact ? `<div class="compact-shell">${compactMarkup}</div>` : isBadge ? `<div class="badge-shell">${badgeMarkup}</div>` : `<div class="grid">${trackersMarkup}</div>`}
           ${this._renderDialog()}
@@ -2293,6 +2566,15 @@ class MaintenanceTrackerManager extends HTMLElement {
     this.shadowRoot.getElementById("add-tracker")?.addEventListener("click", () => {
       this._clearAllArms();
       this._openDialog("create");
+    });
+    this.shadowRoot.querySelectorAll("[data-category-index]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const categoryIndex = Number(button.dataset.categoryIndex);
+        this._activeCategory = categories[categoryIndex] || "";
+        this._clearAllArms();
+        this._render();
+        this.shadowRoot.querySelector(`[data-category-index="${categoryIndex}"]`)?.focus({ preventScroll: true });
+      });
     });
     this.shadowRoot.addEventListener("click", (event) => {
       let changed = false;
@@ -2409,6 +2691,13 @@ class MaintenanceTrackerManagerEditor extends HTMLElement {
       visibility_due_days: 3,
       visibility_overdue_days: 14,
       selected_trackers: [],
+      manager_category: "",
+      manager_title: "",
+      manager_color: "",
+      manager_style: "outline",
+      manager_background_strength: null,
+      manager_icon: "mdi:format-list-bulleted",
+      manager_show_title_icon: false,
       compact_show_names: true,
       compact_show_age_lifespan: true,
       compact_show_summary: true,
@@ -2416,6 +2705,7 @@ class MaintenanceTrackerManagerEditor extends HTMLElement {
       compact_show_urgency: false,
       compact_show_tile_background: true,
       compact_show_dial_background: false,
+      compact_show_category: false,
     };
   }
 
@@ -2434,10 +2724,44 @@ class MaintenanceTrackerManagerEditor extends HTMLElement {
     this._settings = { ...MaintenanceTrackerManagerEditor.DEFAULT_SETTINGS };
     this._loading = false;
     this._settingsSaving = false;
+    this._managerIconSearch = new MaintenanceTrackerManager();
+  }
+
+  _renderManagerIconResults(query = "") {
+    const container = this.shadowRoot?.getElementById("manager-icon-results");
+    if (!container) return;
+    const search = this._managerIconSearch;
+    const options = search._allIconOptions || MaintenanceTrackerManager.ICON_OPTIONS;
+    const matches = options
+      .map((icon) => ({ icon, score: search._iconQueryScore(icon, query) }))
+      .filter((item) => item.score != null)
+      .sort((a, b) => a.score - b.score || a.icon.localeCompare(b.icon))
+      .slice(0, 30);
+    container.replaceChildren();
+    for (const { icon } of matches) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "icon-choice";
+      button.setAttribute("aria-label", search._iconDisplayLabel(icon));
+      button.setAttribute("aria-pressed", String(icon === (this._config?.manager_icon || "mdi:format-list-bulleted")));
+      const preview = document.createElement("ha-icon");
+      preview.setAttribute("icon", icon);
+      button.append(preview);
+      button.addEventListener("click", () => this._emitConfig({ manager_icon: icon }));
+      container.append(button);
+    }
   }
 
   set hass(hass) {
+    const previousDarkMode = this._hass?.themes?.darkMode;
     this._hass = hass;
+    if (previousDarkMode !== hass?.themes?.darkMode) {
+      const strength = MaintenanceTrackerManager.normalizeBackgroundStrength(this._config?.manager_background_strength, hass?.themes?.darkMode === true);
+      const slider = this.shadowRoot?.getElementById("manager-background-strength");
+      const output = this.shadowRoot?.getElementById("manager-background-strength-value");
+      if (slider) slider.value = String(strength);
+      if (output) output.textContent = `${strength}%`;
+    }
     if (!this._trackers.length && !this._loading) {
       this._loadTrackers();
     }
@@ -2552,6 +2876,46 @@ class MaintenanceTrackerManagerEditor extends HTMLElement {
 
   _bindEditorControls(notifyTime) {
     this._bindConfigChange("mode", (event) => ({ mode: event.target.value }));
+    this._bindConfigChange("manager-category", (event) => ({ manager_category: event.target.value }));
+    this._bindConfigChange("manager-title", (event) => ({ manager_title: event.target.value }));
+    this.shadowRoot.getElementById("manager-style")?.addEventListener("change", (event) => {
+      this._emitConfig({ manager_style: event.target.value });
+      this._render();
+      this.shadowRoot.getElementById("manager-style")?.focus({ preventScroll: true });
+    });
+    this.shadowRoot.getElementById("manager-background-strength")?.addEventListener("input", (event) => {
+      const output = this.shadowRoot.getElementById("manager-background-strength-value");
+      if (output) output.textContent = `${event.target.value}%`;
+    });
+    this._bindConfigChange("manager-background-strength", (event) => ({ manager_background_strength: Number(event.target.value) }));
+    this.shadowRoot.getElementById("manager-background-strength-reset")?.addEventListener("click", () => {
+      this._emitConfig({ manager_background_strength: null });
+      this._render();
+      this.shadowRoot.getElementById("manager-background-strength-reset")?.focus({ preventScroll: true });
+    });
+    this.shadowRoot.getElementById("manager-icon-search")?.addEventListener("input", async (event) => {
+      const query = event.target.value;
+      await this._managerIconSearch._ensureAllIconsLoaded();
+      if (this.shadowRoot.getElementById("manager-icon-search")?.value === query) this._renderManagerIconResults(query);
+    });
+    this.shadowRoot.getElementById("manager-icon-search")?.addEventListener("focus", async (event) => {
+      await this._managerIconSearch._ensureAllIconsLoaded();
+      if (this.shadowRoot.getElementById("manager-icon-search") === event.target) this._renderManagerIconResults(event.target.value);
+    });
+    this.shadowRoot.getElementById("manager-show-title-icon")?.addEventListener("change", (event) => {
+      this._emitConfig({ manager_show_title_icon: event.target.checked });
+      this._render();
+    });
+    this.shadowRoot.querySelectorAll("[data-manager-color]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const color = button.dataset.managerColor;
+        this._emitConfig({ manager_color: color });
+        this._render();
+        this.shadowRoot.querySelectorAll("[data-manager-color]").forEach((choice) => {
+          if (choice.dataset.managerColor === color) choice.focus({ preventScroll: true });
+        });
+      });
+    });
     this._bindConfigChange("compact-count", (event) => ({ compact_count: Number(event.target.value || 4) }));
     this._bindConfigChange("visibility-due-days", (event) => ({ visibility_due_days: Number(event.target.value || 0) }));
     this._bindConfigChange("visibility-overdue-days", (event) => ({ visibility_overdue_days: Number(event.target.value || 0) }));
@@ -2574,6 +2938,7 @@ class MaintenanceTrackerManagerEditor extends HTMLElement {
     this._bindConfigChange("compact-show-urgency", (event) => ({ compact_show_urgency: event.target.checked }));
     this._bindConfigChange("compact-show-tile-background", (event) => ({ compact_show_tile_background: event.target.checked }));
     this._bindConfigChange("compact-show-dial-background", (event) => ({ compact_show_dial_background: event.target.checked }));
+    this._bindConfigChange("compact-show-category", (event) => ({ compact_show_category: event.target.checked }));
 
     this.shadowRoot.querySelectorAll("[data-slug]").forEach((checkbox) => {
       checkbox.addEventListener("change", () => {
@@ -2582,6 +2947,7 @@ class MaintenanceTrackerManagerEditor extends HTMLElement {
         this._emitConfig({ selected_trackers: selectedTrackers });
       });
     });
+    this._renderManagerIconResults();
   }
 
   _render() {
@@ -2589,6 +2955,16 @@ class MaintenanceTrackerManagerEditor extends HTMLElement {
     const selected = new Set((this._config?.selected_trackers || []).map((item) => `${item}`));
     const mode = this._config?.mode || "manager";
     const notifyTime = this._notifyHourParts();
+    const escapeHtml = (value) => `${value || ""}`.replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
+    const categoryMap = new Map();
+    for (const tracker of this._trackers) {
+      const category = `${tracker.category || ""}`.trim();
+      if (category) categoryMap.set(category.toLocaleLowerCase(), category);
+    }
+    const configuredCategory = `${this._config?.manager_category || ""}`.trim();
+    const backgroundStrength = MaintenanceTrackerManager.normalizeBackgroundStrength(this._config?.manager_background_strength, this._hass?.themes?.darkMode === true);
+    if (configuredCategory) categoryMap.set(configuredCategory.toLocaleLowerCase(), configuredCategory);
+    const categoryOptions = [...categoryMap.values()].sort((a, b) => a.localeCompare(b));
     this.shadowRoot.innerHTML = `
       <style>
         :host { display: block; padding: 8px 0; }
@@ -2598,6 +2974,10 @@ class MaintenanceTrackerManagerEditor extends HTMLElement {
           border-radius: 10px;
           padding: 8px 10px;
           font: inherit;
+        }
+        input:focus-visible, select:focus-visible, button:focus-visible {
+          outline: 3px solid var(--primary-color, #0f766e);
+          outline-offset: 2px;
         }
         .stack { display: grid; gap: 12px; }
         .picker {
@@ -2638,6 +3018,18 @@ class MaintenanceTrackerManagerEditor extends HTMLElement {
           font-size: 0.82rem;
           color: var(--secondary-text-color);
         }
+        .color-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+        .strength-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .strength-heading output { color: var(--secondary-text-color); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+        .strength-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+        .strength-reset { border: 1px solid var(--divider-color, #777); border-radius: 8px; background: transparent; color: var(--primary-text-color); padding: 5px 10px; font: inherit; cursor: pointer; }
+        .strength-reset:disabled { opacity: 0.45; cursor: default; }
+        input[type="range"] { width: 100%; padding: 0; border: 0; accent-color: var(--primary-color, #2a9d8f); }
+        .color-choice { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--divider-color, #777); background: var(--choice-color, var(--card-background-color, #fff)); cursor: pointer; }
+        .color-choice[aria-pressed="true"] { outline: 2px solid var(--primary-text-color); outline-offset: 2px; }
+        .icon-grid { display: flex; flex-wrap: wrap; gap: 6px; max-height: 220px; overflow-y: auto; }
+        .icon-choice { border: 1px solid var(--divider-color, #777); border-radius: 10px; background: transparent; color: var(--primary-text-color); padding: 7px; cursor: pointer; }
+        .icon-choice[aria-pressed="true"] { border-color: var(--primary-color, #2a9d8f); background: color-mix(in srgb, var(--primary-color, #2a9d8f) 18%, transparent); }
       </style>
       <div class="stack">
         <label>
@@ -2648,7 +3040,37 @@ class MaintenanceTrackerManagerEditor extends HTMLElement {
             <option value="badge" ${mode === "badge" ? "selected" : ""}>${this._t("badge")}</option>
           </select>
         </label>
-        <label>
+        ${mode === "manager" ? `<div class="picker">
+          <label>${this._t("managerCategory")}
+            <select id="manager-category">
+              <option value="">${this._t("allCategories")}</option>
+              ${categoryOptions.map((category) => `<option value="${escapeHtml(category)}" ${category.toLocaleLowerCase() === configuredCategory.toLocaleLowerCase() ? "selected" : ""}>${escapeHtml(category)}</option>`).join("")}
+            </select>
+          </label>
+          <label class="picker-item"><input id="manager-show-title-icon" type="checkbox" ${this._config?.manager_show_title_icon === true ? "checked" : ""} /><span>${this._t("showManagerTitleIcon")}</span></label>
+          ${this._config?.manager_show_title_icon === true ? `
+          <label>${this._t("managerTitle")}<input id="manager-title" value="${escapeHtml(this._config?.manager_title)}" /></label>
+          ` : ""}
+          <label>${this._t("managerStyle")}<select id="manager-style">
+            <option value="outline" ${this._config?.manager_style !== "background" ? "selected" : ""}>${this._t("coloredOutline")}</option>
+            <option value="background" ${this._config?.manager_style === "background" ? "selected" : ""}>${this._t("coloredBackground")}</option>
+          </select></label>
+          <div>${this._t("managerColor")}</div>
+          <div class="color-grid">${MaintenanceTrackerManager.MANAGER_COLORS.map((color) => `<button type="button" class="color-choice" data-manager-color="${color.value}" style="--choice-color:${color.value || "var(--card-background-color, #fff)"}" aria-label="${color.name}" aria-pressed="${color.value === (this._config?.manager_color || "")}"></button>`).join("")}</div>
+          ${this._config?.manager_style === "background" && this._config?.manager_color ? `<div class="strength-control">
+            <div class="strength-heading"><label for="manager-background-strength">${this._t("backgroundColorStrength")}</label><output id="manager-background-strength-value" for="manager-background-strength">${backgroundStrength}%</output></div>
+            <input id="manager-background-strength" type="range" min="10" max="70" step="5" value="${backgroundStrength}" />
+            <div class="strength-footer"><span class="help">${this._t("backgroundColorStrengthDefault")}</span><button type="button" id="manager-background-strength-reset" class="strength-reset" ${this._config?.manager_background_strength == null ? "disabled" : ""}>${this._t("reset")}</button></div>
+          </div>` : ""}
+          ${this._config?.manager_show_title_icon === true ? `
+          <label>${this._t("managerIcon")}
+            <input id="manager-icon-search" type="search" placeholder="${this._t("searchIcons")}" />
+          </label>
+          <div class="help"><ha-icon icon="${escapeHtml(this._config?.manager_icon || "mdi:format-list-bulleted")}"></ha-icon> ${escapeHtml(this._config?.manager_icon || "mdi:format-list-bulleted")}</div>
+          <div id="manager-icon-results" class="icon-grid"></div>
+          ` : ""}
+        </div>` : ""}
+        ${mode !== "manager" ? `<label>
           ${this._t("displayItemCount")}
           <input id="compact-count" type="number" min="1" max="8" value="${Number(this._config?.compact_count || 8)}" />
         </label>
@@ -2662,7 +3084,7 @@ class MaintenanceTrackerManagerEditor extends HTMLElement {
             ${this._t("showWhileOverdue")}
             <input id="visibility-overdue-days" type="number" min="0" max="3650" value="${Number(this._config?.visibility_overdue_days ?? 14)}" />
           </label>
-        </div>
+        </div>` : ""}
         <div class="picker">
           <div class="picker-title">${this._t("notifications")}</div>
           <div class="option-grid">
@@ -2690,9 +3112,13 @@ class MaintenanceTrackerManagerEditor extends HTMLElement {
           </div>
           ${this._settingsSaving ? `<div class="help">${this._t("savingNotificationSettings")}</div>` : ""}
         </div>
-        <div class="picker">
+        ${mode === "compact" ? `<div class="picker">
           <div class="picker-title">${this._t("compactDisplayOptions")}</div>
           <div class="option-grid">
+            <label class="picker-item">
+              <input id="compact-show-category" type="checkbox" ${this._config?.compact_show_category === true ? "checked" : ""} />
+              <span>${this._t("showCategory")}</span>
+            </label>
             <label class="picker-item">
               <input id="compact-show-names" type="checkbox" ${this._config?.compact_show_names !== false ? "checked" : ""} />
               <span>${this._t("showNames")}</span>
@@ -2722,8 +3148,8 @@ class MaintenanceTrackerManagerEditor extends HTMLElement {
               <span>${this._t("showDialSurfaces")}</span>
             </label>
           </div>
-        </div>
-        <div class="picker">
+        </div>` : ""}
+        ${mode === "manager" && configuredCategory ? `<div class="help">${this._t("categoryDisplayHelp")}</div>` : `<div class="picker">
           <div class="picker-title">${this._t("trackersToDisplay")}</div>
           <div class="help">${this._t("trackerDisplayHelp")}</div>
           ${this._loading ? `<div class="help">${this._t("loadingTrackers")}</div>` : this._trackers.length ? `
@@ -2736,7 +3162,7 @@ class MaintenanceTrackerManagerEditor extends HTMLElement {
               `).join("")}
             </div>
           ` : `<div class="help">${this._t("noTrackers")}</div>`}
-        </div>
+        </div>`}
       </div>
     `;
     this._bindEditorControls(notifyTime);

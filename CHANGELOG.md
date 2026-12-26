@@ -2,6 +2,38 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- Added wrapping category filter bubbles to Manager cards, with an All view and category-aware Add tracker form.
+- Added an optional Category display setting for Compact cards to show each tracker's category on its tile.
+- Added a Manager category selector so separate cards can show one category from the shared tracker list automatically; All remains the default interactive view.
+- Added basic Manager color swatches, a searchable icon picker using the same MDI catalog and search ranking as Add tracker, a custom title field, and a Manager title and icon option.
+- Added a Manager style selector with Colored outline and Colored background choices; the title/icon color, rounded header, and larger title are available in either style.
+- Added a Background color strength slider for Colored background cards (10–70%) that applies in both light and dark modes, plus a Reset button for the adaptive defaults (20% light, 50% dark).
+- Added English and Dutch labels for the new card controls.
+
+### Changed
+- Reworked Manager urgency totals as four compact, color-coded status chips beside the header or right-aligned below a colored title.
+- Added tracker counts to the wrapping category bubbles so users can see how many items each view contains.
+- Gave Manager tracker cards a quieter, separated action row and removed the heavy dial shadow; urgency color remains in the progress ring and status.
+- Placed each Manager tracker card's urgency badge above its category label for easier scanning.
+- Simplified the card editor so Manager, Compact, and Badge modes show only their relevant display controls; category cards explain that they include new trackers automatically.
+- Improved category bubbles with clearer selected contrast, wrapping for long labels, larger touch targets, and visible keyboard focus that remains on the chosen bubble after switching.
+- Enlarged Manager color swatches and added visible keyboard focus to card editor controls.
+- Kept editor focus on the selected Manager style or color after its controls refresh.
+- Manager urgency counts now reflect the trackers currently displayed by that card.
+- Manager color and style controls are available with or without a title. When Manager title and icon is enabled, its title and icon controls appear and the chosen color also styles their rounded header; the title uses a larger font.
+- Manager cards without a title can use either a colored outline or colored background, while their summary and Add tracker button remain outside the dark title header.
+- When Manager title and icon is enabled, Add tracker sits beside the title and the urgency summary appears below it.
+- When a Manager accent color is selected, the title and icon are white on a darker colored header; the urgency summary is right-aligned below and outside that header.
+- Manager Default color leaves the card frame and header uncolored, matching the original card appearance. Accent styling appears only after choosing a color swatch.
+- Replaced the fixed near-black header tint with a matching shade for each Manager color swatch, keeping white title text readable in light mode; Colored background keeps its 20% light-mode mix while dark mode uses a brighter base and a stronger 50% default inspired by the issue author's colored category cards.
+- Shortened Compact display option labels by removing the redundant "Show" prefix.
+
+### Fixed
+- Category-specific Manager cards now include every tracker in their category even when an older tracker selection is saved, and show a category-specific empty message when needed.
+
 ## [0.1.10] - 2026-06-27
 
 ### Fixed
