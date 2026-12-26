@@ -74,6 +74,18 @@ For **Colored background**, use **Background color strength** to adjust the tint
 
 In **Compact** mode, the **Category** display option adds each tracker's category to its tile; it does not filter which trackers appear.
 
+### Manager Appearance Examples
+
+Both styles work with or without the optional title and icon. The urgency totals stay outside the colored title area.
+
+**Colored outline**
+
+<img src="https://raw.githubusercontent.com/thanhn062/ha-maintenance-tracker/main/.github/images/manager-colored-outline.jpg" alt="Manager card with a red colored outline and a custom Backyard title and icon" width="600">
+
+**Colored background**
+
+<img src="https://raw.githubusercontent.com/thanhn062/ha-maintenance-tracker/main/.github/images/manager-colored-background.jpg" alt="Manager card with a red colored background and a custom Backyard title and icon" width="600">
+
 ## Intended Workflow
 
 This integration was designed to feel as close to “set it and forget it” as possible:
