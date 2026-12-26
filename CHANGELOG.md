@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [0.1.12] - 2026-12-26
 
 ### Added
 - Added wrapping category filter bubbles to Manager cards, with an All view and category-aware Add tracker form.
@@ -33,6 +33,14 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 - Category-specific Manager cards now include every tracker in their category even when an older tracker selection is saved, and show a category-specific empty message when needed.
+
+## [0.1.11] - 2026-08-12
+
+### Added
+- Added localized frontend strings for the card UI, editor, dialog, controls, and status summaries.
+
+### Fixed
+- Centered the compact reset icon so the control renders as a balanced square button.
 
 ## [0.1.10] - 2026-06-27
 
