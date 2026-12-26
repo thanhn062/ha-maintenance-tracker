@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Documentation
+- Updated installation instructions for the built-in Home Assistant Marketplace, with HACS steps retained for older Home Assistant versions.
+
 ## [0.1.12] - 2026-12-26
 
 ### Added

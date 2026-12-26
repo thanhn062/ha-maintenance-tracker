@@ -8,7 +8,7 @@
 [![Downloads](https://img.shields.io/github/downloads/thanhn062/ha-maintenance-tracker/total?style=for-the-badge)](https://github.com/thanhn062/ha-maintenance-tracker/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green.svg?style=for-the-badge)](https://github.com/thanhn062/ha-maintenance-tracker/blob/main/LICENSE)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.8.0-blue.svg?style=for-the-badge&logo=home-assistant)](https://www.home-assistant.io/)
-[![HACS](https://img.shields.io/badge/HACS-Default-41BDF5.svg?style=for-the-badge)](https://www.hacs.xyz/)
+[![Marketplace](https://img.shields.io/badge/Home%20Assistant-Marketplace-41BDF5.svg?style=for-the-badge)](https://www.home-assistant.io/integrations/marketplace/)
 [![Validate](https://img.shields.io/github/actions/workflow/status/thanhn062/ha-maintenance-tracker/validate.yaml?branch=main&style=for-the-badge&label=validate)](https://github.com/thanhn062/ha-maintenance-tracker/actions/workflows/validate.yaml)
 [![Hassfest](https://img.shields.io/github/actions/workflow/status/thanhn062/ha-maintenance-tracker/hassfest.yaml?branch=main&style=for-the-badge&label=hassfest)](https://github.com/thanhn062/ha-maintenance-tracker/actions/workflows/hassfest.yaml)
 [![Made with AI](https://img.shields.io/badge/Made%20with-AI-lightgrey?style=for-the-badge)](https://github.com/mefengl/made-by-ai)
@@ -113,32 +113,27 @@ Badge mode was inspired by [ha-trash-card](https://github.com/idaho/hassio-trash
 
 Thanks to its creator for the inspiration.
 
-## HACS Install
+## Install
 
-Maintenance Tracker is available in the default HACS repository list:
+On Home Assistant 2026.11 or newer, find **Maintenance Tracker** under **Settings → Marketplace**. Open its page and select **Install**. The button below opens the repository in your own Home Assistant instance:
 
 <p>
-  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=thanhn062&repository=ha-maintenance-tracker&category=integration">
-    <img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open your Home Assistant instance and add this repository to HACS">
+  <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=thanhn062&repository=ha-maintenance-tracker&category=integration">
+    <img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Open Maintenance Tracker in your Home Assistant Marketplace">
   </a>
 </p>
 
-Use the button above, or install it manually:
-
-1. Open HACS
-2. Go to `Integrations`
-3. Search for `Maintenance Tracker`
-4. Download the integration
+On older Home Assistant versions, use **HACS → Integrations**, search for **Maintenance Tracker**, and download it there.
 
 ## Quick Start
 
-After HACS downloads the repository:
+After installation, complete the integration setup when Home Assistant opens it. If setup does not open automatically:
 
 1. Go to `Settings` -> `Devices & Services` -> `Add Integration`
 2. Search for `Maintenance Tracker`
 3. Finish adding the integration
-4. Restart Home Assistant once so the card resource is loaded
-5. Refresh the Home Assistant page (this is important for the card to show up on search), then search for `Maintenance Tracker Manager` when adding a card
+
+Refresh the Home Assistant page, then search for `Maintenance Tracker Manager` when adding a dashboard card. If the card does not appear, restart Home Assistant once and refresh the page again.
 
 If the card still does not appear, use a `Manual` card with:
 
