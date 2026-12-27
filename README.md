@@ -39,6 +39,10 @@ That is why visibility filtering is such a core part of the experience.
 
 The goal is simple: make recurring maintenance tracking feel practical, low-friction, and easy to keep up with over time.
 
+## See It In Action
+
+https://github.com/user-attachments/assets/1f3ed945-2d88-4ab0-a5fe-1faf2c886dd3
+
 ## Features
 
 ### Display Modes
